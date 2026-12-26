@@ -1,0 +1,316 @@
+.poster-frame,
+.empty-poster {
+  width: 100%;
+  aspect-ratio: 4/5;
+  position: relative;
+  border-radius: 17px;
+  overflow: hidden;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.poster-frame {
+  --poster-light: #ffdf9a;
+  --poster-ink: #fff2d2;
+  background:
+    linear-gradient(180deg, #851318d6, #bd161c26 42%, #c115161f 65%, #60040c24),
+    url('/art/festival.webp') 83% 100% / auto 61% no-repeat,
+    #bb1717;
+  color: var(--poster-ink);
+  padding: 5%;
+  font-family: var(--display);
+}
+.poster-frame:before {
+  position: absolute;
+  content: '';
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#8a131b 0%, #b8181b 38%, #c5222200 62%, #4b030847 95%);
+}
+.poster-frame.poster-cream {
+  --poster-light: #ae2320;
+  --poster-ink: #89181a;
+  background: #faedcb;
+}
+.poster-cream:before {
+  background:
+    radial-gradient(circle at 78% 99%, #ffbf53 0 22%, transparent 22.25%),
+    repeating-radial-gradient(circle at 12% 97%, #db9c5c66 0 1px, transparent 1.3px 8px);
+  mask-image: linear-gradient(transparent 53%, black);
+}
+.poster-keyline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  flex-direction: column;
+  height: 100%;
+  padding: 6% 3% 4%;
+  border: 1px solid color-mix(in srgb, var(--poster-light) 75%, transparent);
+  position: relative;
+}
+.poster-identity {
+  font-weight: 620;
+  font-size: 4.3cqw;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+  overflow-wrap: anywhere;
+  line-height: 1.1;
+}
+.poster-identity .wing {
+  width: 7cqw;
+  height: 7cqw;
+  color: currentColor;
+}
+.poster-type {
+  margin-bottom: 14%;
+  animation: typeset 0.38s ease-out;
+}
+.poster-kicker {
+  text-transform: uppercase;
+  color: var(--poster-light);
+  font-size: 4cqw;
+  font-weight: 620;
+  letter-spacing: 0.07em;
+}
+.poster-title {
+  font-size: 9cqw;
+  font-weight: 620;
+  letter-spacing: -0.04em;
+  line-height: 1.18;
+  margin: 3.8cqw 0 3cqw;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  max-width: 80cqw;
+}
+.poster-title.shrink-type {
+  font-size: 6.8cqw;
+}
+.poster-value {
+  font-size: 20cqw;
+  line-height: 1.13;
+  font-weight: 720;
+  letter-spacing: -0.045em;
+  color: var(--poster-light);
+}
+.poster-value.shrink-type {
+  font-size: 11cqw;
+}
+.poster-unit {
+  font-size: 5.5cqw;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  font-weight: 650;
+}
+.poster-bottom {
+  font-size: 3.3cqw;
+  letter-spacing: 0.055em;
+  font-weight: 600;
+}
+.carousel {
+  position: relative;
+  overflow: hidden;
+  background: var(--soft);
+  border-radius: 14px;
+}
+.carousel > img,
+.carousel > video,
+.carousel > .unavailable-media {
+  display: flex;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  aspect-ratio: 1/1;
+  object-fit: contain;
+}
+.carousel-count {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 12px;
+  font-weight: 590;
+  padding: 3px 10px;
+  border-radius: 60px;
+  color: white;
+  background: #10101899;
+}
+.carousel .icon-btn {
+  position: absolute;
+  top: calc(50% - 18px);
+  color: var(--ink);
+  background: white;
+  box-shadow: var(--shadow);
+}
+.car-prev {
+  left: 12px;
+}
+.car-next {
+  right: 12px;
+}
+.dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+}
+.dots button {
+  min-width: 26px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+.dots button:before {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50px;
+  background: #d1d0d2;
+}
+.dots button[aria-pressed='true']:before {
+  background: var(--red);
+}
+.carousel .dots {
+  position: absolute;
+  bottom: 9px;
+  left: 0;
+  right: 0;
+}
+.carousel .dots button:before {
+  background: #fffc;
+  box-shadow: 0 1px 5px #0002;
+}
+.carousel .dots button[aria-pressed='true']:before {
+  background: var(--red);
+  box-shadow: 0 0 0 1px white;
+}
+.social-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.social-frame {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.social-frame > .row,
+.social-text {
+  padding: 11px 14px;
+}
+.social-frame > .row + .social-text {
+  padding-top: 0;
+}
+.social-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.social-frame .carousel {
+  border-radius: 0;
+}
+.preview-caption {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--soft);
+}
+.preview-caption p {
+  margin-top: 9px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.empty-poster {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 1px dashed #ecc4bf;
+  background: radial-gradient(circle at 50% 49%, #fff, #fff4ee), var(--paper);
+  padding: 12%;
+}
+.empty-poster p {
+  font-size: 14px;
+  color: #88544e;
+}
+.paper-stack {
+  width: 37%;
+  aspect-ratio: 4/5;
+  position: relative;
+  margin: 0 auto 26px;
+}
+.paper-stack div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  border-radius: 9px;
+  box-shadow: 0 6px 16px #a8291d20;
+}
+.paper-stack div:first-child {
+  background: #d5392f;
+  transform: rotate(-20deg) translateX(-15%);
+}
+.paper-stack div:nth-child(2) {
+  background: #f3a34b;
+  transform: rotate(15deg) translateX(15%);
+}
+.paper-stack div:last-child {
+  background: white;
+  transform: rotate(-4deg);
+}
+.paper-stack .wing {
+  width: 42%;
+}
+.paper-stack span {
+  background: var(--pale);
+  width: 58%;
+  height: 4px;
+  border-radius: 3px;
+}
+.paper-stack span:last-child {
+  width: 40%;
+}
+@keyframes typeset {
+  0% {
+    opacity: 0.1;
+    letter-spacing: 0.15em;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .dots button {
+    height: 44px;
+    width: 44px;
+    min-width: 24px;
+  }
+  .carousel .dots {
+    bottom: 0;
+    justify-content: center;
+    gap: 0;
+  }
+  .carousel .dots button {
+    width: clamp(24px, 9%, 44px);
+  }
+}
+.social-frame .carousel > img,
+.media-lightbox img {
+  object-fit: contain;
+}
+.media-lightbox img {
+  height: auto;
+}
+.media-preview img {
+  width: auto;
+  height: auto;
+}
+.preview-business .avatar img {
+  object-fit: cover;
+}

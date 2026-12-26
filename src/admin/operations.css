@@ -1,0 +1,119 @@
+.report-item {
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 22px 0;
+}
+.report-item:last-child {
+  padding-bottom: 4px;
+}
+.report-item .actions {
+  gap: 8px;
+}
+.report-item > .actions .btn.danger {
+  margin-left: auto;
+}
+.report-info {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr);
+  align-items: center;
+  gap: 19px;
+}
+.report-info > img,
+.report-info > .unavailable-media {
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 16px;
+}
+.report-info p {
+  margin: 12px 0;
+  font-size: 15px;
+}
+.report-info small {
+  margin-top: 2px;
+}
+.job-title {
+  text-align: left;
+  width: 157px;
+  line-height: 1.4;
+}
+.job-title > b {
+  display: block;
+  font-size: 13px;
+  color: var(--redhover);
+  font-weight: 625;
+}
+.job-title small {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.job-title:hover b {
+  text-decoration: underline;
+}
+.code-pill {
+  display: inline-block;
+  color: var(--redhover);
+  font-size: 10px;
+  letter-spacing: 0;
+  font-weight: 570;
+  background: var(--pale);
+  padding: 5px 7px;
+  border-radius: 6px;
+}
+.queue-panel .admin-table .row {
+  gap: 6px;
+}
+.queue-panel .admin-table td,
+.queue-panel .admin-table th {
+  padding-inline: 7px;
+}
+.queue-panel .admin-table td {
+  height: 58px;
+}
+.queue-panel .admin-table td .btn {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+@media (max-width: 760px) {
+  .report-info {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .report-info > img {
+    aspect-ratio: 1.72;
+    max-height: 260px;
+  }
+  .report-item > .actions .btn.danger {
+    margin-left: 0;
+  }
+  .report-item .actions .btn {
+    font-size: 12px;
+    flex: 1 1 auto;
+  }
+  .queue-panel .admin-table td {
+    height: auto;
+    padding-inline: 0;
+  }
+  .job-title {
+    width: auto;
+    max-width: 210px;
+    text-align: right;
+  }
+  .job-title small {
+    white-space: normal;
+  }
+  .report-item {
+    gap: 14px;
+  }
+  .report-item input[type='checkbox'] {
+    width: 19px;
+    height: 19px;
+  }
+  .queue-panel .choices button {
+    font-size: 13px;
+  }
+}

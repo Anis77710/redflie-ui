@@ -1,0 +1,264 @@
+.analytics-top {
+  align-items: stretch;
+}
+.analytics-top .card {
+  display: flex;
+  flex-direction: column;
+}
+.analytics-top .card:last-child > .flow {
+  flex: 1;
+  justify-content: space-between;
+}
+.option-card {
+  display: block;
+  text-align: left;
+  border: 1px solid var(--border);
+  padding: 19px;
+  border-radius: 16px;
+  background: white;
+}
+.option-card:hover {
+  border-color: #eba9a2;
+}
+.option-card[aria-pressed='true'] {
+  background: #fffbfa;
+  border-color: #d94b44;
+  box-shadow: 0 0 0 1px #d94b44;
+}
+.option-card h3 {
+  font-size: 18px;
+  margin: 17px 0 6px;
+}
+.option-card p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.choice-check {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  place-items: center;
+  border: 1px solid #d5d5dc;
+}
+.option-card[aria-pressed='true'] .choice-check {
+  border: none;
+  background: var(--red);
+  color: white;
+}
+.step-number {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding-block: 4px;
+}
+.step-number .icon-btn {
+  background: var(--soft);
+}
+.step-number input[type='number'] {
+  width: 74px;
+  text-align: center;
+  font: 570 20px var(--display);
+  appearance: textfield;
+}
+.step-number input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.days-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.days-row button {
+  height: 47px;
+  font-size: 13px;
+  border-radius: 13px;
+  font-weight: 575;
+  border: 1px solid var(--border);
+}
+.days-row button[aria-pressed='true'] {
+  background: var(--pale);
+  color: var(--redhover);
+  border-color: #f2b9b4;
+}
+.time-window {
+  height: 16px;
+  background: repeating-linear-gradient(125deg, #eeeef0 0 3px, transparent 3px 6px);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.time-window > span {
+  display: block;
+  height: 100%;
+  background: var(--gradient);
+  border-radius: 10px;
+}
+.sticky-save {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  box-shadow: 0 -4px 24px #23132008;
+  z-index: 10;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+.plan-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  container-type: inline-size;
+}
+.price-card {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: clamp(15px, 1.46vw, 23px);
+}
+.price-card.recommended {
+  border-color: #da5b54;
+  background: #fffafa;
+  box-shadow: 0 0 0 1px #da5b54;
+}
+.price-head {
+  display: flex;
+  gap: 5px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.price-head h2 {
+  font-size: 20px;
+}
+.price-head .pill {
+  font-size: 10px;
+  padding: 4px 7px;
+}
+.price-card strong {
+  font: 590 clamp(24px, 2vw, 32px)/1.15 var(--display);
+  letter-spacing: -0.05em;
+  display: inline-block;
+  margin-right: 3px;
+}
+.price-card p {
+  font-size: 13.5px;
+}
+.price-card ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+  flex: 1;
+  align-content: start;
+  font-size: 14px;
+}
+.price-card li {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.price-card li svg {
+  color: var(--red);
+}
+.price-card .btn {
+  padding-inline: 10px;
+  font-size: 14px;
+}
+.billing-current {
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) minmax(0, 2fr);
+  gap: 28px;
+  align-items: stretch;
+}
+.billing-current > .flow {
+  padding: 8px 6px;
+  justify-content: space-between;
+}
+.billing-banner {
+  background:
+    linear-gradient(120deg, #240209eb, #47070b33),
+    url('/art/silk.webp') center/cover;
+  color: white;
+  border-radius: 16px;
+  padding: 22px;
+}
+.billing-banner h2 {
+  font-size: 30px;
+  font-weight: 530;
+  margin-top: 32px;
+}
+.billing-banner p {
+  font-size: 17px;
+  margin: 5px 0 12px;
+}
+.billing-banner small {
+  color: #ffdedd;
+}
+.billing-banner .pill {
+  background: #ffffff21;
+  color: white;
+}
+.billing-banner .pill i {
+  background: #ff9f98;
+}
+@media (max-width: 1220px) {
+  .desk .plan-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .option-card {
+    padding: 15px;
+  }
+}
+@media (max-width: 1000px) {
+  .plan-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .billing-current {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .days-row {
+    gap: 4px;
+  }
+  .days-row button {
+    font-size: 12px;
+    border-radius: 9px;
+  }
+  .option-card {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .option-card h3 {
+    margin: 3px 0;
+  }
+  .sticky-save {
+    padding: 12px;
+  }
+  .sticky-save .btn {
+    padding-inline: 12px;
+  }
+  .price-card {
+    padding: 21px;
+  }
+  .price-card strong {
+    font-size: 29px;
+  }
+  .price-head .pill {
+    font-size: 12px;
+  }
+}
+@media (max-width: 570px) {
+  .plan-cards,
+  .desk .plan-cards {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .sticky-save {
+    bottom: 10px;
+  }
+}

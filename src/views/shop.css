@@ -1,0 +1,170 @@
+.shop-page .main-scroll,
+.paper-texture {
+  background-color: #f8f5ef;
+  background-image: url('/art/grain.svg');
+}
+.feed-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 680px) minmax(247px, 307px);
+  gap: clamp(20px, 2.3vw, 38px);
+  max-width: 1030px;
+  margin-inline: auto;
+  justify-content: center;
+}
+.feed-center {
+  min-width: 0;
+}
+.feed-filters {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 19px;
+  padding: 4px 0;
+  mask-image: linear-gradient(to right, black 96%, transparent);
+}
+.feed-filters .chip {
+  min-height: 38px;
+  padding-inline: 15px;
+}
+.feed-filters .chip[aria-pressed='true'] {
+  background: var(--gradient);
+  border-color: transparent;
+  color: white;
+}
+.feed-card {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e9e3db;
+}
+.feed-author {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 20px;
+}
+.feed-author small {
+  display: block;
+  margin-top: 3px;
+}
+.feed-card .carousel {
+  border-radius: 0;
+}
+.feed-card .carousel > img {
+  object-fit: cover;
+  aspect-ratio: 1.28;
+  max-height: 555px;
+}
+.feed-copy {
+  padding: 19px 21px;
+  font-size: 15px;
+  line-height: 1.58;
+  white-space: pre-line;
+}
+.feed-foot {
+  margin: 0 20px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.feed-foot .chip {
+  background: var(--soft);
+  border: none;
+}
+.save-post {
+  display: flex;
+  gap: 8px;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 6px;
+  font-weight: 580;
+}
+.save-post[aria-pressed='true'] {
+  color: var(--red);
+}
+.save-post[aria-pressed='true'] svg {
+  animation: pop 0.25s ease-out;
+}
+.feed-rail {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+}
+.feed-rail .card {
+  --card-pad: 20px;
+}
+.feed-rail .card-head h2 {
+  font-size: 18px;
+}
+.feed-rail .list-line {
+  padding: 10px 0;
+}
+.feed-rail .icon-tile {
+  color: var(--warning);
+  background: #fff3df;
+  border-radius: 50%;
+  width: 37px;
+  height: 37px;
+}
+.feed-rail .actions {
+  gap: 6px;
+}
+.feed-rail .card-head {
+  margin-bottom: 14px;
+}
+.feed-layout .page-head {
+  margin-bottom: 16px;
+}
+@media (max-width: 1200px) {
+  .feed-layout {
+    display: block;
+    max-width: 680px;
+  }
+  .feed-rail {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .feed-author {
+    padding: 15px 13px;
+    gap: 9px;
+  }
+  .feed-author h3 {
+    font-size: 15px;
+  }
+  .feed-copy {
+    font-size: 14.5px;
+    padding: 16px;
+  }
+  .feed-author .avatar {
+    max-width: 38px;
+    max-height: 38px;
+  }
+  .feed-author .btn {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+  .feed-author small {
+    font-size: 11.5px;
+  }
+  .feed-foot {
+    margin-inline: 15px;
+    padding-block: 7px;
+  }
+  .feed-card .carousel > img {
+    aspect-ratio: 1;
+  }
+  .feed-layout .page-head {
+    margin-bottom: 10px;
+  }
+  .feed-filters .chip {
+    min-height: 44px;
+  }
+  .feed-layout .page-head .btn {
+    min-height: 40px;
+    font-size: 13px;
+  }
+  .feed-filters {
+    margin-right: -16px;
+  }
+  .feed-center .page-head h1 {
+    font-size: 29px;
+  }
+}
